@@ -114,6 +114,31 @@ public:
 	}
    
 };
+class CropPlanner{
+    int planid;
+    bool status;
+};
+class ResourceManager{
+    int resourceid;
+    string resourcename;
+    float quantity;
+    string unit;
+    float cost;
+};
+class FarmSchedule{
+    int activityid;
+    string activityname;
+    string date;
+};
+class YieldManagement{
+    int yieldid;
+    float yieldquantity;
+    float productioncost;
+    float sellingprice;
+};
+struct ReportManager{
+    
+};
 int main()
 {
 	int n,id,choice;
@@ -280,8 +305,8 @@ int main()
 			cin>>deleteid;
 			for(int i=0;i<n;i++)
 			{
-				if(l[i].getLandId()==deleteid)
-					for(int j=1; j<n-1; j++)
+				if(l[i].getLandId()==deleteid){
+					for(int j=i; j<n-1; j++)
 					{
 						l[j]=l[j+1];
 					}
@@ -289,6 +314,7 @@ int main()
 				deletefound=1;
 				cout<<"Land deleted successfully";
 				break;
+			}
 			}
 			if(deletefound==0)
 			{
